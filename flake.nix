@@ -12,7 +12,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    llm-agents.url = "github:numtide/llm-agents.nix";
+    # llm-agents.url = "github:numtide/llm-agents.nix";
+    llm-agents.url = "github:c3n21/llm-agents.nix/fix/openresearch-embed-host";
 
     neovide-nightly = {
       url = "https://github.com/neovide/neovide/releases/download/nightly/neovide.AppImage";
