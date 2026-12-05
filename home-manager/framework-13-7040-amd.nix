@@ -14,6 +14,7 @@
   home.packages = with pkgs; [
     framework-tool
     radeontop
+    llm-agents.openresearch
   ];
 
   xdg = {
