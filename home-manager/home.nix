@@ -60,7 +60,6 @@
     # My custom NeoVim package
     neo
     note
-    llm-agents.orca
     openshell
     # llm-agents.bb-app
     # Violates ToS using this outside of supported ACP platform

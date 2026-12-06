@@ -456,6 +456,12 @@ in
             "Mod+Print".screenshot-screen = { };
             "Shift+Print".screenshot-window = { };
 
+            "Mod+Alt+Print".spawn = [
+              "sh"
+              "-c"
+              "${pkgs.wl-clipboard}/bin/wl-paste --type image/png | ${pkgs.satty}/bin/satty -f - --copy-command ${pkgs.wl-clipboard}/bin/wl-copy --actions-on-enter save-to-clipboard,exit"
+            ];
+
             # Window bindings (Mod + W prefix)
             "Mod+O".maximize-window-to-edges = { };
 
