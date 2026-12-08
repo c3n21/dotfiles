@@ -4,6 +4,7 @@
     ./home.nix
     ./programs/opencode.nix
     ./programs/claude-code.nix
+    ./programs/orca.nix
     ./programs/telegram-desktop.nix
     ./linux/packages-profiles/gaming.nix
     ./linux
@@ -12,6 +13,7 @@
   ];
 
   home.packages = with pkgs; [
+    gh
   ];
 
   xdg = {
