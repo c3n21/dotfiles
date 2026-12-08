@@ -600,7 +600,7 @@
     "neovide-nightly": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-5ekkjvPJ3HY280x6YgOQsGn0Bi9tmKXcgCVyBeLT5cc=",
+        "narHash": "sha256-NtSg2hhHtjjDE0fGgcSJ4wcWnADVlq5UCxAEEFuYpl4=",
         "type": "file",
         "url": "https://github.com/neovide/neovide/releases/download/nightly/neovide.AppImage"
       },
