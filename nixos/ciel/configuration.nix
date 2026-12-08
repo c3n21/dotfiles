@@ -6,6 +6,49 @@
   ...
 }:
 
+let
+  user = "zhifan";
+  pciIds = [
+    "10de:1c03"
+    "10de:10f1"
+  ];
+  labHost = {
+    boot.kernelParams = [
+      "intel_iommu=on"
+      "iommu=pt"
+      "vfio-pci.ids=${lib.concatStringsSep "," pciIds}"
+    ];
+    # Claim both functions in the initrd, before nouveau/snd_hda_intel can.
+    boot.initrd.kernelModules = [
+      "vfio_pci"
+      "vfio"
+      "vfio_iommu_type1"
+    ];
+    boot.extraModprobeConfig = ''
+      softdep snd_hda_intel pre: vfio-pci
+    '';
+    boot.blacklistedKernelModules = [ "nouveau" ];
+
+    users.groups.gp106lab = { };
+    users.users.${user}.extraGroups = [
+      "gp106lab"
+      "kvm"
+    ];
+    services.udev.extraRules = ''
+      SUBSYSTEM=="vfio", KERNEL=="[0-9]*", GROUP="gp106lab", MODE="0660"
+    '';
+    # VFIO pins all guest RAM.
+    security.pam.loginLimits = [
+      {
+        domain = "zhifan";
+        type = "-";
+        item = "memlock";
+        value = "unlimited";
+      }
+    ];
+    systemd.services."user@".serviceConfig.LimitMEMLOCK = "infinity";
+  };
+in
 {
   imports = [
     inputs.microvm.nixosModules.host
@@ -30,6 +73,11 @@
   ];
   # TODO: create a nix module to enable this based on the firewall used
   programs.kdeconnect.enable = true;
+
+  specialisation.gp106-vfio-lab.configuration = lib.mkMerge [
+    { system.nixos.tags = [ "gp106-vfio-lab" ]; }
+    labHost
+  ];
 
   # Configure the remote builder
   programs.ssh.extraConfig =
