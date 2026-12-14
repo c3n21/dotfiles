@@ -64,6 +64,9 @@ rec {
     # https://wiki.nixos.org/wiki/WireGuard
     firewall.checkReversePath = "loose";
     networkmanager = {
+      unmanaged = [
+        "interface-name:tailscale0"
+      ];
       enable = true;
       plugins = with pkgs; [
         networkmanager-openconnect
