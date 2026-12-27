@@ -198,6 +198,7 @@ rec {
       source-han-sans
       source-han-serif
       nerd-fonts.delugia-code
+      dancing-script
     ];
     fontconfig = {
       defaultFonts = {
