@@ -14,7 +14,8 @@
   home.packages = with pkgs; [
     framework-tool
     radeontop
-    llm-agents.openresearch
+    # Broken and not used
+    # llm-agents.openresearch
   ];
 
   xdg = {
